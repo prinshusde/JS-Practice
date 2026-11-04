@@ -1,7 +1,7 @@
 console.log("Hello Variables")
 
 //Scope
-//Scope is certain region of a program where defined variables exist can be recongnined and beyond scope can not.
+//Scope is certain region of a program where defined variables exist can be recognized and beyond scope can not.
 // The scope is the current context of execution in which values and expressions are "visible" or can be referenced.
 //  If a variable or expression is not in the current scope, it will not be available for use.
 //   Scopes can also be layered in a hierarchy, so that child scopes have access to parent scopes, but not vice versa.
@@ -32,6 +32,7 @@ console.log("Hello Variables")
 
 // var → attaches to global object
 // let/const → stay in script scope, not on global object
+// window object exist into global scope
 
 
 // var x = 10;
@@ -43,10 +44,10 @@ console.log("Hello Variables")
 
 
 // Let and const are block scope, but var can be access outside of block
-
+// let c=10;
 // {
 //     var a=5;
-//     let a=10;
+//     //let a=10;
 //     const b=10;
 // }
 
@@ -55,12 +56,12 @@ console.log("Hello Variables")
 
 
  // Shadowing
- /*Variable Shadowing: When a varibale declared in a inner scope(like inside of a function or block)
-  has same name as a variable in an outer scope. The inner variablle "Shadows"(hides) outer one within the scope  */
+ /*Variable Shadowing: When a variable declared in a inner scope(like inside of a function or block)
+  has same name as a variable in an outer scope. The inner variable "Shadows"(hides) outer one within the scope  */
 
   /*Block Scope Shadowing: 
   -> let and const have block scope shadowing
-  -> Variable declared within block have block scope and in the function has local scope and in global have script scope.
+  -> Variable(let,const) declared within block have block scope and in the function has local scope and in global have script scope.
   -> var variable declared out of block and declared inside of block {}, point to the same variable.
    Only one variable will be created inside global scope & both points to the same.
   -> In case of function scope, function var has function scope & outer have there own different scope
@@ -70,7 +71,7 @@ console.log("Hello Variables")
 //     let a="Hello"
 
 //     if(true){
-       // this a variable shodows  above a
+//        //this a variable shodows  above a
 //         let a="Hii"
 //         console.log(a)
 //     }
@@ -82,39 +83,42 @@ console.log("Hello Variables")
  // While shadowing, it can not cross boundry of scope. That is we can shadow var variable with let but can not do opposite
  // IF we try to show let by var then it is illegal shadowing
 
+ console.log(this==window)
 
-//   function test(){
-//     var a="Hello"
-//     let b="bye"
+let d=10;
+  function test(){
+    var a="Hello"
+    let b="bye"
 
-//     if(true){
-//         let a="Hii"
-//         // illegal shadowing, can not do let by var
-//         var b="GoodBye"
-//         console.log(a)
-//         console.log(b)
-//     }
+    if(true){
+        let a="Hii"
+        // illegal shadowing, can not do let by var
+        //var b="GoodBye"
+        console.log(a)
+        console.log(b)
+    }
+    console.log(a)
     
-//  }
+ }
 
-//  test()
+ test()
 
 
 // Declaration
 
-// var can be redclare in same scope
+// var can be redeclare in same scope
 // var a;
 // var a
 // let and const can not redeclared in same scope
 // let a
 // let a
 
-// Declaration without initialisation
+// Declaration without initialization
 
-// const can not declare without initialization and give errror "Missing initializer in const declaration"
+// const can not declare without initialization and give error "Missing initializer in const declaration"
 //const a;
 
-// Re- Initailization
+// Re- Initialization
 
 // Can not re-initialization const and throw error "Uncaught TypeError: Assignment to constant variable."
 // const a=5
@@ -136,13 +140,13 @@ First one is "memory creation phase" and second is "code execution phase".
 
 1. Memory Creation
 
-In creation step, 3 things happents, first it create window or global object.
+In creation step, 3 things happens, first it create window or global object.
 Global object: The global object is a real JavaScript object that holds globally accessible things.
 Anything declared globally becomes a property of this object
 In browsers → window
 In Node.js → global
 Modern standard → globalThis (works everywhere)
-👉 Inside the Global Execution Context, this points to the global objec
+👉 Inside the Global Execution Context, this points to the global object
 
 👉 Window is a global object which is created along with the global execution context.
  And window is equivalent to this. When a JS code is run, a global execution context is created.
@@ -151,12 +155,12 @@ Modern standard → globalThis (works everywhere)
 In second step, it setups memory heap  for variables and function references, it takes variables and functions and
  store inside window object
 
-In Third step, it initialises those variables undefined  and functions with there defenition 
+In Third step, it initializes those variables undefined  and functions with there definition 
 
 
 1. Code execution
 
--> In this phase, program is executed line by line, assgning values to variables and execute function call
+-> In this phase, program is executed line by line, assigning values to variables and execute function call
 -> Functions are works like a new program in JavaScript. When a function is invoked,
  a new execution context is created altogether, and memory is allocated to parameters,
   variables in functions. When all line is executed in a program,
@@ -165,7 +169,7 @@ In Third step, it initialises those variables undefined  and functions with ther
 */
 
 // console.log(a)
-// var variable is declared and hoited in global scope
+// var variable is declared and hoisted in global scope
 // var a=10
 
 
@@ -175,6 +179,6 @@ Temporal Dead Zone: It is time since when this let and const variables was hoist
  the time b/w that is call is called Temporal Dead Zone.
  When try to access variable in TDZ, it will give ReferenceError, Cannot access 'a' before initialization
 */
-console.log(a)
-const a=10
+// console.log(a)
+// const a=10
 
