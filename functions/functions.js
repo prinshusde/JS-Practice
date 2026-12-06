@@ -1,6 +1,6 @@
 console.log("Functions in JS")
 
-//Q1 - What is function Declartion or function statement?
+//Q1 - What is function Declaration or function statement?
 // Ans- 
 // function myFunction(){
 
@@ -26,7 +26,7 @@ console.log("Functions in JS")
 
 // ((function() {
 //     console.log("IIFE executed");
-// })());
+// })();
 
 
 // Scope
@@ -49,15 +49,16 @@ console.log("Functions in JS")
 //Output - 5,5,5,5,5, because var have function scope
 
 // This var is declared inside global scope
-//var a=20
+var a=20
 
-// function test(){
-//     console.log(a)
-// This var is declared inside local scope and it will shadow the global variable
-//     var a=21;
-// }
+function test(){
+    console.log(a)
+//This var is declared inside local scope and it will shadow the global variable
+    var a=21;
+    console.log(a)
+}
 
-// test()
+test()
 
 
 // function test(){

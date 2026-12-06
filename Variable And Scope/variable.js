@@ -9,7 +9,7 @@ console.log("Hello Variables")
 //Types Of scope
 
 //1. Function scope
-
+//Note: let, const and var inside of function scope get memory into local scope
 // function af(){
 
     
@@ -17,13 +17,13 @@ console.log("Hello Variables")
 
 
 // 2. Block Scope
-
+//Note: let, const get memory into local scope and var  get memory into local scope
 {
 
 }
 
 // 3. Global scope: The default scope for all code running in script mode.
-
+//Note: let and cost declared into global scope get memory into script
 // This is in global scope
 // Var is function scope
 // var a=5
@@ -71,7 +71,7 @@ console.log("Hello Variables")
 //     let a="Hello"
 
 //     if(true){
-//        //this a variable shodows  above a
+//        //this a variable shadows  above a
 //         let a="Hii"
 //         console.log(a)
 //     }
@@ -80,24 +80,25 @@ console.log("Hello Variables")
 
 //  test()
 
- // While shadowing, it can not cross boundry of scope. That is we can shadow var variable with let but can not do opposite
+ // While shadowing, it can not cross boundary of scope. That is we can shadow var variable with let but can not do opposite
  // IF we try to show let by var then it is illegal shadowing
 
- console.log(this==window)
-
+ //console.log(this==window)
+var m=10;
 let d=10;
   function test(){
     var a="Hello"
-    let b="bye"
+    //let b="bye"
 
     if(true){
         let a="Hii"
         // illegal shadowing, can not do let by var
-        //var b="GoodBye"
+        var b="GoodBye"
         console.log(a)
         console.log(b)
     }
     console.log(a)
+    console.log(b)
     
  }
 
