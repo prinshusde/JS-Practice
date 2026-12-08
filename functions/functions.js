@@ -49,20 +49,20 @@ console.log("Functions in JS")
 //Output - 5,5,5,5,5, because var have function scope
 
 // This var is declared inside global scope
-var a=20
+// var a=20
 
-function test(){
-    console.log(a)
-//This var is declared inside local scope and it will shadow the global variable
-    var a=21;
-    console.log(a)
-}
+// function test(){
+//     console.log(a)
+// //This var is declared inside local scope and it will shadow the global variable
+//     var a=21;
+//     console.log(a)
+// }
 
-test()
+// test()
 
 
 // function test(){
-//     // In this case, one one var variable is created in local scope and both points to same 
+//     // In this case, one  var variable is created in local scope and both points to same 
 //     var a=20
 //     if(true){
 //             console.log(a)
@@ -115,17 +115,17 @@ test()
 
 // Question 10 : this
 
-let user = {
-    name: "Roadside Coder",
-    //this inside arrow function points to the parent object
-    rc1: () => {
-      console.log("Subscribe to " + this.name);
-    },
-    // this inside normal function points to current object
-    rc2() {
-      console.log("Subscribe to " + this.name);
-    },
-};
+// let user = {
+//     name: "Roadside Coder",
+//     //this inside arrow function points to the parent object
+//     rc1: () => {
+//       console.log("Subscribe to " + this.name);
+//     },
+//     // this inside normal function points to current object
+//     rc2() {
+//       console.log("Subscribe to " + this.name);
+//     },
+// };
 
-user.rc1()
-user.rc2()
+// user.rc1()
+// user.rc2()
