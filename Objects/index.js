@@ -11,12 +11,14 @@ console.log("Objects")
 //     _a:"hii"
 // }
 
-// delete property
+//delete property
 
 //delete user.age
 
-//console.log(user)
+// console.log(user)
 // console.log(user[10])
+//error
+//console.log(user.10)
 // console.log(user._a)
 // console.log(user["this is me"])
 
@@ -75,20 +77,33 @@ console.log("Objects")
 
 
 // Question 4 : Output (Important)
-
+//Note: In JavaScript, an ordinary object's property keys can only be: String, Symbol
 // const a = {};
 // const b = { key: 'b' };
 // const c = { key: 'c' };
 
-// a[b] = 123;
-// a[c] = 456;
+// console.log(b);
+// console.log(c);
+//Note: If you provide an object as a property key, JavaScript implicitly converts it into a property key,
+//  which is a string in this case.
+// "[object Object]"
 
-// console.log(a);
-// console.log(a[b]);
+//a[b] = 123;
+
+// Equivalent to:
+//a["[object Object]"] = 123;
+
+//a[c] = 456;
+
+// Equivalent to:
+//a["[object Object]"] = 456;
+
+//console.log(a);
+//console.log(a[b]); //456
 
 
 // Question 5 : JSON.Stringify and JSON.parse 
-// Use case: object can not direcly store into local storage
+// Use case: object can not directly store into local storage
 // const userOne = {
 //     name : "piyush",
 //     age : 87
@@ -105,8 +120,8 @@ console.log("Objects")
 
 
 // Question 6 : Output
-// this is spread all of the caracters into  array 
-// console.log([...'Lydia']);
+// this is spread all of the characters into  array 
+//console.log([...'Lydia']);
 
 
 
@@ -114,7 +129,7 @@ console.log("Objects")
 
 // const user = { name: 'Lydia', age: 21 };
 // const admin = { admin: true, ...user };
-// // this is add all the property of user into admin
+// // this will add all the property of user into admin
 // console.log(admin);
 
 
@@ -127,9 +142,9 @@ console.log("Objects")
 //     level: 19,
 //     health: 90,
 //   };
-//  // stringify only propertied given in array 
-// const data = JSON.stringify(settings, ['level', 'health']);
-// console.log(data);
+ // stringify only propertied given in array 
+//const data = JSON.stringify(settings, ['level', 'health']);
+//console.log(data); //{"level":19,"health":90}
 
 
 
@@ -137,15 +152,17 @@ console.log("Objects")
 
 // const shape = {
 //     radius: 10,
+//     //In regular functions, the value of this depends on how the function is called.
 //     diameter() {
 //       return this.radius * 2;
 //     },
+//     //Arrow functions do not have their own this binding. Instead, they inherit this from their surrounding lexical scope.
 //     perimeter: () => 2 * Math.PI * this.radius,
 //   };
   
-// console.log(shape.diameter());
+ //console.log(shape.diameter());
 // // Note: this is arrow function point to parent 
-// console.log(shape.perimeter());
+//console.log(shape.perimeter());
 
 
 
@@ -171,7 +188,7 @@ console.log("Objects")
 // console.log(lastName);
 
 // Question 11 : Output
-// Note: rest parameters should alwasy suppose to be last params
+// Note: rest parameters should always suppose to be last params
 // Note: Spread can be used in between
 // function getItems(fruitList, ...args, favoriteFruit) {
 //     return [...fruitList, ...args, favoriteFruit]
@@ -190,7 +207,7 @@ console.log("Objects")
 // let d;
 
 // d = c;
-// //Both c and d point to same object refrenece
+// //Both c and d point to same object reference
 // c.greeting = 'Hello';
 // console.log(d.greeting);
 // // Both point to same object
@@ -266,21 +283,21 @@ console.log("Objects")
 
 
 // Question 18 : Shallow copy VS Deep copy
-// Shallow copy: when one object holds refrenece of another obejct
-// Deep copy: When completly clone one object into another object
+// Shallow copy: when one object holds reference of another object
+// Deep copy: When completely clone one object into another object
 
-const user={
-  name:"prince",
-  age:25
-}
+// const user={
+//   name:"prince",
+//   age:25
+// }
 // Creates deep copy of user object
-const cloneObj = Object.assign({},user)
+//const cloneObj = Object.assign({},user)
 // This also creates deep copy 
-const objclone = JSON.parse(JSON.stringify(user));
+//const objclone = JSON.parse(JSON.stringify(user));
 // This also creates deep copy 
-const objclones = {...user}
-cloneObj.name="Prinshu"
-console.log(user)
-console.log(cloneObj)
-console.log(cloneObj===user)
+// const objclones = {...user}
+// cloneObj.name="Prinshu"
+// console.log(user)
+// console.log(cloneObj)
+// console.log(cloneObj===user)
 
