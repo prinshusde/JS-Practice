@@ -10,20 +10,20 @@ Closures: A closure is the combination of a function bundled together (enclosed)
 
 // Lexical Environment: Lexical environment is the local memory along with lexical environment with its parent.
 //-> When ever execution context is created, a lexical environment is also get created.
-//-> Scope is direcly related to lexical environment
+//-> Scope is directly related to lexical environment
 // Execution Context have tree parts
-// 1. Lexical Environmen:
-// Lexical Environmen have two parts:
+// 1. Lexical Environment:
+// Lexical Environment have two parts:
 // i. Variable Environment: It is used to store variable and function declarations.(Object like structure)
-// ii. Refrence: Refrence to the parent lexical environment(Scope chain). 
-// Scope chain contains refrence of super LE.
+// ii. Reference: Reference to the parent lexical environment(Scope chain). 
+// Scope chain contains reference of super LE.
 // 2. this
 // 3. metadata
 
 
 // Question 1 : Lexical Scope
 
-// Ans - Lexical scope in JS means variables defined outside of a function can be accessibles inside a another function
+// Ans - Lexical scope in JS means variables defined outside of a function can be accessible inside a another function
 //  after a variable  declaration
 // global scope
 //     var username = 'Roadsidecoder'
@@ -116,7 +116,7 @@ Closures: A closure is the combination of a function bundled together (enclosed)
 // console.timeEnd("50");
 
 
-// optimized above jusing closures
+// optimized above using closures
 
 // function find() {
 //     let a = [];
@@ -144,14 +144,14 @@ Closures: A closure is the combination of a function bundled together (enclosed)
 // function a() {
 //     for (var i =0;i<3;i++){
 //         setTimeout(function(log) {  
-//             console.log(i)  // 0,1,2
+//             console.log(i)  
 //         }, i*1000);
 //     }
 // }
 // a();
 
 
-// How to solve avove with clousers
+// How to solve above with closers
 
 // function a() {
 //     for (var i =0;i<3;i++){
